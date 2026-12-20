@@ -1,0 +1,76 @@
+{
+  "categories": [
+    {
+      "id": "business",
+      "name": "Business",
+      "icon": "fa-briefcase",
+      "description": "Company sites, local services, agencies, and corporate landing pages."
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "icon": "fa-id-card",
+      "description": "Developer, designer, student, and creator showcase websites."
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "icon": "fa-graduation-cap",
+      "description": "Schools, colleges, coaching institutes, and course portals."
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "icon": "fa-gamepad",
+      "description": "Esports clans, browser game hubs, streamers, and tournament portals."
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "icon": "fa-film",
+      "description": "Media channels, music artists, events, and fan communities."
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "icon": "fa-bag-shopping",
+      "description": "Product showcases, catalogues, and storefront layouts."
+    },
+    {
+      "id": "personal",
+      "name": "Personal",
+      "icon": "fa-user-astronaut",
+      "description": "Link hubs, resumes, digital invitations, and personal spaces."
+    },
+    {
+      "id": "landing-pages",
+      "name": "Landing Pages",
+      "icon": "fa-rocket",
+      "description": "Focused launch pages for apps, products, and campaigns."
+    },
+    {
+      "id": "blogs",
+      "name": "Blogs",
+      "icon": "fa-feather-pointed",
+      "description": "Editorial layouts, tech journals, and article-first sites."
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "icon": "fa-screwdriver-wrench",
+      "description": "Web utilities, calculators, converters, and dashboards."
+    },
+    {
+      "id": "ai-websites",
+      "name": "AI Websites",
+      "icon": "fa-microchip",
+      "description": "Interfaces designed for AI products, assistants, and prompts."
+    },
+    {
+      "id": "3d-websites",
+      "name": "3D Websites",
+      "icon": "fa-cube",
+      "description": "Interactive visual layouts with lightweight 3D-inspired depth."
+    }
+  ]
+}

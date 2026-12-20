@@ -1,0 +1,18 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { margin: 0; font-family: var(--font-sans); background-color: var(--bg-page); background-image: var(--grad-soft); background-attachment: fixed; color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; } img, svg, video { max-width: 100%; display: block; } a { color: inherit; text-decoration: none; } button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0 0 0.5em; line-height: 1.18; letter-spacing: -0.025em; }
+p { margin: 0 0 1rem; color: var(--text-secondary); } code, pre { font-family: var(--font-mono); }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 9999; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--st-blue); color: #fff; font-weight: 700; }
+.skip-link:focus { left: 12px; } :focus-visible { outline: 2px solid var(--st-cyan); outline-offset: 2px; }
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 20px; }
+.section { padding: 60px 0; position: relative; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--st-cyan); margin-bottom: 10px; }
+[data-theme="light"] .kicker { color: var(--st-blue); }
+.text-gradient { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.muted { color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+body.low-perf *, body.low-perf *::before, body.low-perf *::after { backdrop-filter: none !important; box-shadow: none !important; }
+body.low-perf #stParticlesCanvas { display: none !important; }

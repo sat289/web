@@ -1,0 +1,1 @@
+window.STAdminUsers={init(){const e=document.getElementById('adminUsersInfo');if(e)e.textContent='User accounts are managed securely in Firebase Authentication (st-developer-d5f35). Never grant admin roles from client-side code.'}};

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061820" />
+  <title>ST Template World — Advanced Admin Studio + ST AI</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+
+  <!-- Chart.js for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- JSZip for Extracting ZIPs into Separate Files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+  <link rel="stylesheet" href="./css/admin-pro.css" />
+</head>
+<body class="dark-theme min-h-screen flex flex-col justify-between">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[100001] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmModal" class="fixed inset-0 z-[100000] hidden bg-slate-950/85 flex items-center justify-center p-4">
+    <div class="feature-hub max-w-sm w-full p-5 rounded-2xl border border-teal-500/50 shadow-2xl">
+      <div class="flex items-center gap-2.5 mb-2">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-base font-bold">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="confirmModalTitle" class="brand-font text-base font-bold theme-heading">Confirm Action</h3>
+      </div>
+      <p id="confirmModalMessage" class="text-xs theme-subtext mb-4 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btnConfirmCancel" class="chip-btn">Cancel</button>
+        <button type="button" id="btnConfirmOk" class="neon-action !bg-gradient-to-r !from-rose-600 !to-red-600 !py-2 !px-4">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-4 pb-16 relative z-10">
+    <!-- HEADER -->
+    <header class="feature-hub rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" target="_blank" rel="noopener" class="w-11 h-11 rounded-xl bg-[#051822] border border-[#32ffdc]/40 flex items-center justify-center p-1 shrink-0 hover:scale-105 transition">
+          <img src="./images/logo-emblem.png" alt="ST Logo" class="w-full h-full object-contain" />
+        </a>
+        <div class="min-w-0">
+          <h1 class="brand-font text-base sm:text-xl font-bold uppercase theme-heading truncate">ST Template World — Admin Studio</h1>
+          <p class="text-[11px] theme-subtext font-medium truncate">ST AI voice commands, separate-file ZIP GitHub uploader, templates catalog &amp; code editor</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btnOpenAdminAiTop" class="neon-action !py-2 !px-3.5">
+          <i class="fa-solid fa-microphone-lines"></i> ST AI Voice
+        </button>
+        <a href="./index.html" target="_blank" rel="noopener" class="chip-btn">
+          <i class="fa-solid fa-house"></i> View Site
+        </a>
+        <button type="button" id="themeToggleBtn" class="w-9 h-9 rounded-xl border border-teal-500/40 flex items-center justify-center text-base bg-teal-500/10" title="Switch Dark / Light Theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD KPI BAR -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      <div class="kpi-card flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase theme-label">Live Templates</div>
+          <div id="dashTemplatesCount" class="text-xl font-black theme-text code-font">0</div>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-teal-500/15 theme-label flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></span>
+      </div>
+      <div class="kpi-card flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase theme-label">GitHub Status</div>
+          <div id="dashGhState" class="text-sm font-black theme-text">Not Verified</div>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-cyan-500/15 theme-label flex items-center justify-center"><i class="fa-brands fa-github"></i></span>
+      </div>
+      <div class="kpi-card flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase theme-label">Queued Upload Files</div>
+          <div id="dashQueueCount" class="text-xl font-black theme-text code-font">0</div>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-file-zipper"></i></span>
+      </div>
+      <div class="kpi-card flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase theme-label">14d GitHub Views</div>
+          <div id="dashViewsCount" class="text-xl font-black theme-text code-font">0</div>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-chart-line"></i></span>
+      </div>
+    </div>
+
+    <!-- TOP NAVIGATION TABS -->
+    <nav class="feature-hub rounded-2xl p-2 mb-5 flex flex-wrap items-center gap-2" aria-label="Admin sections">
+      <button type="button" id="navBtn_studio" data-tab="studio" class="main-nav-tab active-main-tab">
+        <i class="fa-solid fa-layer-group"></i> Templates &amp; Studio
+      </button>
+      <button type="button" id="navBtn_upload" data-tab="upload" class="main-nav-tab">
+        <i class="fa-solid fa-cloud-arrow-up text-cyan-400"></i> Upload Files &amp; ZIP
+      </button>
+      <button type="button" id="navBtn_settings" data-tab="settings" class="main-nav-tab">
+        <i class="fa-solid fa-sliders"></i> Website &amp; Coming Soon
+      </button>
+      <button type="button" id="navBtn_analytics" data-tab="analytics" class="main-nav-tab">
+        <i class="fa-solid fa-chart-column text-amber-400"></i> Analytics &amp; Traffic
+        <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 1: TEMPLATES & STUDIO (GITHUB CREDS, NOTICE, ADD/MANAGE, CODE EDITOR)
+    ====================================================================== -->
+    <div id="tabPanel_studio">
+      <!-- SECTION 1: GITHUB CREDENTIALS -->
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="brand-font text-base font-bold theme-heading">1. GitHub Repository Credentials</h2>
+          <span id="ghConnBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+            <i class="fa-solid fa-circle-question"></i> Server Publishing Not Configured
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-3 mb-3">
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">GitHub Username</label>
+            <input id="ghOwner" class="neon-input" placeholder="e.g. your-username" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">New Repository Name</label>
+            <input id="ghRepo" class="neon-input" placeholder="e.g. st-template-world" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Branch</label>
+            <input id="ghBranch" class="neon-input" value="main" />
+          </div>
+          <div class="sm:col-span-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm">
+            <strong>Secure publishing is temporarily disabled.</strong>
+            Do not paste GitHub tokens into this page. Live publishing will be restored only after server-side admin authentication and publishing endpoints are configured.
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnSaveCreds" class="neon-action"><i class="fa-solid fa-floppy-disk"></i> Check secure publishing status</button>
+          <button type="button" id="btnTestConn" class="chip-btn"><i class="fa-solid fa-plug-circle-check"></i> Test Connection</button>
+          <button type="button" id="btnQuickOpenUpload" class="chip-btn"><i class="fa-solid fa-file-zipper"></i> Open ZIP / File Uploader</button>
+          <span id="credSaveStatus" class="text-xs font-bold theme-label"></span>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ANNOUNCEMENT NOTICE MANAGER -->
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <h2 class="brand-font text-base font-bold theme-heading mb-2.5">2. Live Announcement Notice Manager</h2>
+        <textarea id="noticeInput" class="neon-input font-semibold mb-3" rows="2">📢 Welcome to ST Template World — New templates and ST AI voice features are live!</textarea>
+        <button type="button" id="btnPublishNotice" class="neon-action !bg-gradient-to-r !from-amber-600 !to-orange-600">
+          <i class="fa-solid fa-paper-plane"></i> Update Notice on Website
+        </button>
+      </section>
+
+      <!-- SECTION 3: ADD & PUBLISH TEMPLATE (AUTO-EXTRACTS ZIP TO SEPARATE FILES!) -->
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="brand-font text-base font-bold theme-heading">3. Add &amp; Publish Website Template</h2>
+            <p class="text-[11px] theme-subtext mt-0.5">Upload a template ZIP and it will automatically extract into <strong>separate individual files</strong> under <code class="code-font">templates/&lt;slug&gt;/</code> in 1 single GitHub commit.</p>
+          </div>
+        </div>
+
+        <form id="addTemplateForm" class="space-y-3">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Template Name *</label>
+              <input id="tplName" required class="neon-input" placeholder="e.g. Nova Business Pro" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Category *</label>
+              <select id="tplCategory" class="neon-input">
+                <option>Shopping and E-commerce</option><option>Gaming</option><option>School</option>
+                <option>College and University</option><option>Business</option><option>Personal Portfolio</option>
+                <option>Restaurant</option><option>Technology</option><option>Blog</option>
+                <option>News and Magazine</option><option>Travel</option><option>Hotels</option>
+                <option>Photography</option><option>Entertainment</option><option>Sports</option>
+                <option>Events</option><option>Real Estate</option><option>Healthcare</option>
+                <option>Education</option><option>Fashion</option><option>Beauty</option>
+                <option>Construction</option><option>Music</option><option>Agency</option>
+                <option>Personal Websites</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Placement Order</label>
+              <select id="tplPosition" class="neon-input">
+                <option value="first">Place First (#1 at Top)</option>
+                <option value="end">Append at End</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Short Tagline *</label>
+              <input id="tplTagline" required class="neon-input" placeholder="e.g. Responsive dark SaaS &amp; agency template" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Optional Live Demo URL (auto-filled if ZIP has index.html)</label>
+              <input id="tplDemoUrl" class="neon-input code-font" placeholder="./templates/nova-business-pro/index.html" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Description *</label>
+            <textarea id="tplDesc" rows="2" required class="neon-input" placeholder="Describe pages, features, and animations included..."></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Preview Thumbnail Image (PNG/JPG/WebP) *</label>
+              <input id="tplImageFile" type="file" accept="image/*" required class="neon-input text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Template ZIP or HTML (Auto-Extracts into Separate Files!)</label>
+              <input id="tplZipFile" type="file" accept=".zip,.html,.htm" class="neon-input text-[11px]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span id="publishTplStatus" class="text-xs font-bold theme-label"></span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnSaveLocalTpl" class="chip-btn"><i class="fa-solid fa-eye"></i> Save Local Test</button>
+              <button type="submit" id="btnPublishTpl" class="neon-action !bg-gradient-to-r !from-emerald-600 !to-teal-600">
+                <i class="fa-solid fa-rocket"></i> Extract &amp; Publish Template to GitHub
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION 4: ALL TEMPLATES MANAGEMENT -->
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="brand-font text-base font-bold theme-heading">4. All Templates Management (<span id="tplListCount">0</span>)</h2>
+            <p class="text-[11px] theme-subtext mt-0.5">Reorder templates (Make 1st / Up / Down), edit details, or delete directly on GitHub.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnRefreshTemplates" class="chip-btn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            <button type="button" id="btnClearLocalPreview" class="chip-btn !text-rose-400">Clear Local Tests</button>
+          </div>
+        </div>
+        <input id="tplSearchInput" class="neon-input mb-3" placeholder="🔎 Search posted templates..." />
+        <div id="templatesAdminList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- SECTION 5: DIRECT GITHUB CODE EDITOR & LIVE PREVIEW -->
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between mb-3 pb-2 border-b border-teal-500/25 gap-2">
+          <h2 class="brand-font text-base font-bold theme-heading">
+            <i class="fa-solid fa-code text-[#32ffdc]"></i> 5. Direct GitHub Code Editor
+          </h2>
+          <div class="flex items-center flex-wrap gap-2">
+            <button type="button" id="btnOpenLivePreview" class="chip-btn"><i class="fa-solid fa-eye"></i> Live Preview</button>
+            <button type="button" id="btnBrowseRepo" class="chip-btn"><i class="fa-solid fa-folder-tree"></i> Browse Repo Files</button>
+          </div>
+        </div>
+
+        <div id="repoBrowserPanel" class="hidden mb-3 p-3 rounded-xl border border-teal-500/30 sub-panel">
+          <div class="flex items-center justify-between text-xs font-extrabold theme-label mb-2">
+            <span id="browserCurrentDir" class="code-font">/root</span>
+            <button type="button" id="btnCloseRepoBrowser" class="text-rose-400 font-bold">Close ✕</button>
+          </div>
+          <div id="repoFilesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-[1fr_auto] gap-2.5 mb-3">
+          <input id="ghFilePath" class="neon-input code-font" placeholder="File path (e.g., index.html)" value="index.html" />
+          <button type="button" id="btnLoadFile" class="neon-action"><i class="fa-solid fa-cloud-arrow-down"></i> Load File</button>
+        </div>
+
+        <textarea id="ghCodeEditor" class="code-textarea code-font mb-3" spellcheck="false" placeholder="Load any file from your repository to edit here..."></textarea>
+
+        <div class="grid sm:grid-cols-[1fr_auto] gap-2.5 items-center">
+          <input id="ghCommitMsg" class="neon-input" placeholder="Commit message (e.g., Update index.html)" />
+          <button type="button" id="btnPushFile" class="neon-action !bg-gradient-to-r !from-teal-600 !to-cyan-600"><i class="fa-solid fa-cloud-arrow-up"></i> Commit &amp; Push</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TAB 2: UNIVERSAL GITHUB FILE, FOLDER & AUTO-EXTRACTING ZIP UPLOADER
+    ====================================================================== -->
+    <div id="tabPanel_upload" class="hidden">
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-teal-500/25">
+          <div>
+            <h2 class="brand-font text-base sm:text-lg font-bold theme-heading flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-[#32ffdc]"></i> Universal GitHub Separate-File &amp; ZIP Uploader
+            </h2>
+            <p class="text-[11px] theme-subtext mt-0.5">
+              Select a <code class="code-font">.zip</code> archive, multiple files, or an entire folder — <strong>ZIPs are automatically extracted into separate files &amp; subfolders</strong> and pushed in 1 atomic GitHub commit with full details!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnLoadMyRepos" class="chip-btn"><i class="fa-solid fa-list"></i> Load My Repos</button>
+            <button type="button" id="btnSyncCreds" class="chip-btn"><i class="fa-solid fa-arrows-rotate"></i> Sync Section 1</button>
+          </div>
+        </div>
+
+        <div id="upRepoPickerWrap" class="hidden mb-3 p-3 rounded-xl sub-panel">
+          <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Choose Any Repository From Your GitHub Account</label>
+          <select id="upRepoPicker" class="neon-input"></select>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-3 mb-3">
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">GitHub Owner</label>
+            <input id="upGhOwner" class="neon-input code-font" placeholder="username" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Target Repository</label>
+            <input id="upGhRepo" class="neon-input code-font" placeholder="st-template-world" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Branch</label>
+            <input id="upGhBranch" class="neon-input code-font" value="main" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Target Folder Path</label>
+            <input id="upTargetFolder" class="neon-input code-font" placeholder="Blank = root (or templates/my-site)" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+          <span class="text-[10px] font-extrabold uppercase theme-subtext mr-1">Quick Folder:</span>
+          <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-quick-folder="">/ (Root)</button>
+          <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-quick-folder="templates">templates/</button>
+          <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-quick-folder="images">images/</button>
+          <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-quick-folder="assets">assets/</button>
+          <button type="button" id="btnBrowseUpFolders" class="chip-btn !py-1 !px-2.5 !text-[10px]"><i class="fa-solid fa-folder-open"></i> Browse GitHub Folders</button>
+        </div>
+
+        <div id="upFolderBrowser" class="hidden mb-3 p-3 rounded-xl border border-teal-500/30 sub-panel">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold theme-label code-font"><i class="fa-solid fa-folder-tree mr-1"></i> <span id="upBrowserPath">/root</span></span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnUseBrowsedFolder" class="neon-action !py-1 !px-2.5 !text-[10px]"><i class="fa-solid fa-check"></i> Use This Folder</button>
+              <button type="button" id="btnCloseUpBrowser" class="chip-btn !py-1 !px-2 !text-[10px] !text-rose-400">Close ✕</button>
+            </div>
+          </div>
+          <div id="upBrowserList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <!-- 3 Pickers -->
+        <div class="grid sm:grid-cols-3 gap-3 mb-4">
+          <label class="sub-panel rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#32ffdc] transition border-dashed border-2 border-teal-500/40">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-file-zipper"></i></div>
+            <div class="text-xs font-extrabold theme-text">Upload ZIP Archive</div>
+            <div class="text-[10px] theme-subtext mt-0.5">Auto-extracts into separate files &amp; folders</div>
+            <input id="upZipInput" type="file" accept=".zip,application/zip" class="hidden" />
+          </label>
+
+          <label class="sub-panel rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#32ffdc] transition border-dashed border-2 border-teal-500/40">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-file-circle-plus"></i></div>
+            <div class="text-xs font-extrabold theme-text">Upload Single / Many Files</div>
+            <div class="text-[10px] theme-subtext mt-0.5">HTML, CSS, JS, PNG, JPG, JSON, GLB...</div>
+            <input id="upFilesInput" type="file" multiple class="hidden" />
+          </label>
+
+          <label class="sub-panel rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-[#32ffdc] transition border-dashed border-2 border-teal-500/40">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-folder-plus"></i></div>
+            <div class="text-xs font-extrabold theme-text">Upload Whole Folder</div>
+            <div class="text-[10px] theme-subtext mt-0.5">Preserves full subfolder tree</div>
+            <input id="upFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
+          </label>
+        </div>
+
+        <div class="sub-panel rounded-xl p-3 mb-4 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 text-xs font-bold theme-text cursor-pointer select-none">
+              <input id="upExtractZip" type="checkbox" checked class="w-4 h-4 accent-teal-400 rounded" />
+              <span>Auto-extract <code class="code-font">.zip</code> into separate individual files (recommended)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold theme-text cursor-pointer select-none">
+              <input id="upStripOuterFolder" type="checkbox" checked class="w-4 h-4 accent-teal-400 rounded" />
+              <span>Avoid duplicate outer folder (e.g., <code class="code-font">site/site/</code>)</span>
+            </label>
+          </div>
+          <div class="grid sm:grid-cols-[1fr_auto] gap-2.5 items-center pt-1">
+            <input id="upCommitMsg" class="neon-input" placeholder="Commit message (auto-filled if blank)" />
+            <button type="button" id="upStartBtn" class="neon-action !bg-gradient-to-r !from-emerald-600 !to-teal-600 !py-2.5 !px-5">
+              <i class="fa-solid fa-rocket"></i> Upload All Separate Files to GitHub
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Queue Breakdown -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider theme-label">
+            Queued Separate Files (<span id="upQueueCount">0</span>) · Total Size: <span id="upQueueSize" class="code-font">0 B</span>
+          </div>
+          <button type="button" id="btnClearQueue" class="text-xs font-bold text-rose-400 hover:underline"><i class="fa-solid fa-trash-can mr-1"></i> Clear Queue</button>
+        </div>
+        <div id="upQueueList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1 mb-4"></div>
+
+        <!-- Live Progress & Commit Summary -->
+        <div id="upProgressWrap" class="hidden mb-3">
+          <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+            <span id="upProgressLabel" class="theme-heading">Preparing...</span>
+            <span id="upProgressPct" class="code-font theme-label">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-900 border border-teal-500/30 overflow-hidden">
+            <div id="upProgressBar" class="h-full bg-gradient-to-r from-[#32ffdc] to-emerald-400 transition-all duration-200" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="upResultBanner" class="hidden mb-3 p-3.5 rounded-xl border border-emerald-400/50 bg-emerald-500/15 space-y-2">
+          <div id="upResultText" class="text-xs font-extrabold text-emerald-300"></div>
+          <div id="upResultActions" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <pre id="upConsoleLog" class="code-font text-[11px] bg-[#030c12] text-[#32ffdc] border border-teal-500/30 rounded-xl p-3 max-h-44 overflow-y-auto whitespace-pre-wrap">Ready. Select a ZIP archive, files, or a folder to extract and push separate files to GitHub.</pre>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TAB 3: WEBSITE APPEARANCE, ST AI & COMING SOON SETTINGS
+    ====================================================================== -->
+    <div id="tabPanel_settings" class="hidden">
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <h2 class="brand-font text-base font-bold theme-heading mb-3"><i class="fa-solid fa-sliders"></i> Homepage &amp; ST AI Settings</h2>
+        <div class="grid sm:grid-cols-2 gap-3 mb-3">
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Hero Title</label>
+            <input id="setHeroTitle" class="neon-input" value="Build &amp; Launch Stunning Websites Faster" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Accent Theme</label>
+            <select id="setAccentTheme" class="neon-input">
+              <option value="cyan">ST Neon Cyan (Default)</option>
+              <option value="emerald">Cyber Emerald</option>
+              <option value="violet">Studio Violet</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Hero Subtitle</label>
+          <textarea id="setHeroSubtitle" rows="2" class="neon-input">Explore curated website templates across 25 categories, preview live demos instantly, and ask ST AI by voice or text to find your perfect design.</textarea>
+        </div>
+        <div class="mb-4">
+          <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">ST AI Welcome Message</label>
+          <input id="setAiWelcome" class="neon-input" value="Hi! I'm ST AI. Tell me what kind of website you want to build, or say a category like Gaming, Business, or Portfolio." />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnSaveSiteSettingsGh" class="neon-action"><i class="fa-solid fa-cloud-arrow-up"></i> Save Website Settings to GitHub</button>
+          <button type="button" id="btnSaveSiteSettingsLocal" class="chip-btn">Save Locally (Test)</button>
+        </div>
+      </section>
+
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <h2 class="brand-font text-base font-bold theme-heading mb-3"><i class="fa-solid fa-sparkles"></i> Coming Soon Stage Settings</h2>
+        <div class="grid sm:grid-cols-2 gap-3 mb-3">
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Title When 0 Templates Posted</label>
+            <input id="csEmptyTitle" class="neon-input" value="Coming Soon" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Title After Templates Posted (Back Card)</label>
+            <input id="csMoreTitle" class="neon-input" value="More Templates Coming Soon" />
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-[10px] font-extrabold uppercase theme-label mb-1">Back Card Subtitle</label>
+          <input id="csMoreSub" class="neon-input" value="More templates will be posted as soon as possible" />
+        </div>
+        <button type="button" id="btnSaveCsGh" class="neon-action"><i class="fa-solid fa-floppy-disk"></i> Save Coming Soon Settings to GitHub</button>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TAB 4: ANALYTICS & GITHUB TRAFFIC
+    ====================================================================== -->
+    <div id="tabPanel_analytics" class="hidden">
+      <section class="feature-hub rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="brand-font text-base font-bold theme-heading"><i class="fa-solid fa-chart-column text-amber-400"></i> Repository &amp; Catalog Analytics</h2>
+            <p class="text-[11px] theme-subtext">Live 14-day GitHub Traffic API views &amp; category breakdown of your templates.</p>
+          </div>
+          <button type="button" id="btnRefreshAnalytics" class="chip-btn"><i class="fa-solid fa-rotate"></i> Refresh Analytics</button>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-4">
+          <div class="sub-panel rounded-2xl p-4">
+            <h3 class="text-xs font-extrabold uppercase theme-heading mb-2">14-Day Website Traffic</h3>
+            <div class="relative h-60"><canvas id="trafficChart"></canvas></div>
+          </div>
+          <div class="sub-panel rounded-2xl p-4">
+            <h3 class="text-xs font-extrabold uppercase theme-heading mb-2">Templates by Category</h3>
+            <div class="relative h-60"><canvas id="categoryChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- LIVE CODE PREVIEW MODAL -->
+  <div id="previewModal" class="fixed inset-0 z-[10000] hidden bg-slate-950/90 p-3 sm:p-6 flex flex-col">
+    <div class="bg-slate-900 text-white rounded-t-2xl px-4 py-3 flex items-center justify-between border border-b-0 border-[#32ffdc]/40">
+      <div class="flex items-center gap-2 text-xs font-extrabold text-[#32ffdc]"><i class="fa-solid fa-display"></i><span>Live Sandbox Preview</span></div>
+      <button type="button" id="btnCloseLivePreview" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">Close ✕</button>
+    </div>
+    <iframe id="previewFrame" class="w-full flex-1 bg-white rounded-b-2xl border border-[#32ffdc]/40" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+
+  <!-- FLOATING ST AI VOICE & COMMAND ASSISTANT (ADMIN PAGE) -->
+  <button type="button" id="adminAiFab" class="st-ai-fab" aria-label="Open ST AI Admin Voice Assistant">
+    <i class="fa-solid fa-microphone-lines"></i>
+    <span>ST AI Admin</span>
+  </button>
+
+  <div id="adminAiDrawer" class="fixed bottom-20 right-4 z-[9995] hidden w-[calc(100vw-2rem)] max-w-md">
+    <div class="feature-hub rounded-3xl overflow-hidden border border-[#32ffdc]/50 shadow-2xl flex flex-col max-h-[75vh]">
+      <div class="px-4 py-3 bg-[#051822] border-b border-[#32ffdc]/25 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./images/logo-emblem.png" alt="ST AI" class="w-7 h-7 object-contain" />
+          <div>
+            <div class="brand-font text-sm font-bold text-[#32ffdc]">ST AI Admin Voice Assistant</div>
+            <div id="adminAiStatus" class="text-[10px] text-slate-300">Speak or type any admin command</div>
+          </div>
+        </div>
+        <button type="button" id="btnCloseAdminAi" class="chip-btn !py-1 !px-2.5">✕</button>
+      </div>
+
+      <div id="adminAiChat" class="p-3.5 flex flex-col gap-2 overflow-y-auto min-h-[200px] max-h-[300px]"></div>
+
+      <div class="px-3 pb-2 flex flex-wrap gap-1.5">
+        <button type="button" class="chip-btn !py-1 !px-2 !text-[10px]" data-cmd="Open upload tab">Open Upload</button>
+        <button type="button" class="chip-btn !py-1 !px-2 !text-[10px]" data-cmd="Update notice to New templates dropping today!">Update Notice</button>
+        <button type="button" class="chip-btn !py-1 !px-2 !text-[10px]" data-cmd="Load index.html">Load index.html</button>
+        <button type="button" class="chip-btn !py-1 !px-2 !text-[10px]" data-cmd="How many templates do I have?">Count Templates</button>
+      </div>
+
+      <form id="adminAiForm" class="p-3 border-t border-teal-500/20 flex items-center gap-2">
+        <button type="button" id="btnAdminAiMic" class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/40 theme-label flex items-center justify-center shrink-0" title="Voice Command">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <input id="adminAiInput" type="text" class="neon-input !py-2" placeholder='Try "delete template ..." or "update website title to ..."' autocomplete="off" />
+        <button type="submit" class="neon-action !py-2 !px-3.5 shrink-0"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/admin.js" defer></script>
+</body>
+</html>

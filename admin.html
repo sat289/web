@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Protected administrative dashboard.">
+  <title>ST Control Center | Admin Dashboard</title>
+  <link rel="canonical" href="https://sat289.github.io/web/admin.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="ST Control Center | Admin Dashboard">
+  <meta property="og:description" content="Protected administrative dashboard.">
+  <meta property="og:url" content="https://sat289.github.io/web/admin.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin/admin.css">
+  <link rel="stylesheet" href="css/admin/dashboard.css">
+  <link rel="stylesheet" href="css/admin/editor.css">
+</head>
+<body>
+  
+  <main id="mainContent">
+
+    <div id="adminAuthGate" class="container"></div>
+    <div class="admin-shell" id="adminAppShell" style="display:none">
+      <aside class="admin-sidebar">
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 8px 12px;border-bottom:1px solid var(--border-subtle);margin-bottom:6px"><img src="images/logo-emblem.png" alt="ST" width="32" height="32"><strong>ST CONTROL CENTER</strong></div>
+        <button class="admin-nav-btn active" data-admin-tab="overview">Overview</button>
+        <button class="admin-nav-btn" data-admin-tab="editor">Website Editor</button>
+        <button class="admin-nav-btn" data-admin-tab="sections">Homepage Sections</button>
+        <button class="admin-nav-btn" data-admin-tab="templates">Template Manager</button>
+        <button class="admin-nav-btn" data-admin-tab="users">Users</button>
+        <button class="admin-nav-btn" data-admin-tab="creators">Creator Manager</button>
+        <button class="admin-nav-btn" data-admin-tab="analytics">Analytics</button>
+        <button class="admin-nav-btn" data-admin-tab="ads">Advertisements</button>
+        <button class="admin-nav-btn" data-admin-tab="seo">SEO Manager</button>
+        <button class="admin-nav-btn" data-admin-tab="content">Content Manager</button>
+        <button class="admin-nav-btn" data-admin-tab="notifications">Notifications</button>
+        <button class="admin-nav-btn" data-admin-tab="security">Security</button>
+        <button class="admin-nav-btn" data-admin-tab="logs">Activity Logs</button>
+        <button class="admin-nav-btn" data-admin-tab="backup">Backup</button>
+        <button class="admin-nav-btn" data-admin-tab="settings">Settings</button>
+      </aside>
+      <div class="admin-main">
+        <div class="admin-topbar"><div><h1 style="font-size:1.45rem;margin:0">ST Control Center</h1><small class="muted" id="adminUserBadge">Verified Admin</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-sm" href="index.html" target="_blank">Public Site</a><a class="btn btn-sm" href="legacy-admin.html">Legacy Admin</a><button type="button" class="btn btn-sm btn-danger" id="adminSignOutBtn">Sign Out</button></div></div>
+        <section class="admin-panel active" id="panel-overview"><div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Visitors</div><div class="kpi-value" id="kpiVisitors">Not configured</div></div><div class="kpi-card"><div class="kpi-label">Published</div><div class="kpi-value" id="kpiPublished">0</div></div><div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-value" id="kpiPending">0</div></div><div class="kpi-card"><div class="kpi-label">Users</div><div class="kpi-value" id="kpiUsers">Unavailable</div></div></div><div class="card"><h3>Platform Status</h3><p>Mode: <strong id="kpiApiStatus">Local / Static Mode</strong></p></div></section>
+        <section class="admin-panel" id="panel-editor"><div class="editor-split"><div class="card"><h2>Visual Site Editor</h2><div class="field"><label for="edHeroHeadline">Hero Headline</label><input class="input" id="edHeroHeadline"></div><div class="field"><label for="edHeroDesc">Hero Description</label><textarea class="textarea" id="edHeroDesc"></textarea></div><div class="field"><label for="edNoticeText">Notice Banner</label><input class="input" id="edNoticeText"></div><div class="field"><label><input type="checkbox" id="edParticles"> Particles</label></div><button type="button" class="btn btn-primary" id="edSaveDraftBtn">Save Draft</button> <button type="button" class="btn" id="edRollbackBtn">Rollback</button></div></div></section>
+        <section class="admin-panel" id="panel-sections"><div class="card"><h2>Homepage Sections</h2><p class="muted">Managed in data/homepage.json.</p></div></section>
+        <section class="admin-panel" id="panel-templates"><div class="grid grid-2"><form class="card" id="adminAddTplForm"><h2>Add Template</h2><div class="field"><label for="aTplTitle">Title</label><input class="input" id="aTplTitle" required></div><div class="field"><label for="aTplCat">Category</label><select class="select" id="aTplCat"><option>Business</option><option>Gaming</option><option>Portfolio</option><option>Education</option></select></div><div class="field"><label for="aTplLicence">Licence</label><input class="input" id="aTplLicence" required></div><div class="field"><label for="aTplPreview">Preview URL</label><input type="url" class="input" id="aTplPreview"></div><div class="field"><label for="aTplDesc">Description</label><textarea class="textarea" id="aTplDesc"></textarea></div><button type="submit" class="btn btn-primary">Add Draft</button></form><div class="card"><h2>Catalogue</h2><table class="admin-table"><thead><tr><th>Title</th><th>Category</th><th>Licence</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminTplList"></tbody></table></div></div></section>
+        <section class="admin-panel" id="panel-users"><div class="card"><h2>Users</h2><p id="adminUsersInfo"></p></div></section>
+        <section class="admin-panel" id="panel-creators"><div class="card"><h2>Creator Submissions</h2><table class="admin-table"><thead><tr><th>Title</th><th>Creator</th><th>Licence</th><th>Status</th></tr></thead><tbody id="adminCreatorsBody"></tbody></table></div></section>
+        <section class="admin-panel" id="panel-analytics"><div class="card"><h2>Analytics</h2><p id="adminAnalyticsStatus"></p></div></section>
+        <section class="admin-panel" id="panel-ads"><form class="card" id="adminAdsForm" style="max-width:600px"><h2>Ad Settings</h2><div class="field"><label><input type="checkbox" id="aAdsEnabled"> Enable Ads (only after approval)</label></div><div class="field"><label for="aAdsPubId">Publisher ID</label><input class="input" id="aAdsPubId" placeholder="ca-pub-XXXXXXXXXXXXXXXX"></div><button type="submit" class="btn btn-primary">Save Draft</button></form></section>
+        <section class="admin-panel" id="panel-seo"><form class="card" id="adminSeoForm" style="max-width:600px"><h2>SEO</h2><div class="field"><label for="aSeoUrl">Base URL</label><input type="url" class="input" id="aSeoUrl"></div><div class="field"><label for="aSeoTitle">Title</label><input class="input" id="aSeoTitle"></div><div class="field"><label for="aSeoDesc">Description</label><textarea class="textarea" id="aSeoDesc"></textarea></div><button type="submit" class="btn btn-primary">Save Draft</button></form></section>
+        <section class="admin-panel" id="panel-content"><div class="card"><h2>FAQ JSON</h2><textarea class="textarea" id="adminContentJson" style="min-height:240px"></textarea><button type="button" class="btn btn-primary" id="adminSaveFaqBtn" style="margin-top:10px">Save FAQ</button></div></section>
+        <section class="admin-panel" id="panel-notifications"><form class="card" id="adminNotifForm" style="max-width:600px"><h2>Broadcast Notification</h2><div class="field"><label for="aNotifTitle">Title</label><input class="input" id="aNotifTitle" required></div><div class="field"><label for="aNotifBody">Body</label><textarea class="textarea" id="aNotifBody" required></textarea></div><button type="submit" class="btn btn-primary">Publish</button></form></section>
+        <section class="admin-panel" id="panel-security"><div class="card"><h2>Security Checklist</h2><div class="grid" id="adminSecurityChecklist"></div></div></section>
+        <section class="admin-panel" id="panel-logs"><div class="card"><h2>Activity Logs</h2><table class="admin-table"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead><tbody id="adminLogsTableBody"></tbody></table></div></section>
+        <section class="admin-panel" id="panel-backup"><div class="card"><h2>Backup</h2><button type="button" class="btn btn-primary" id="adminExportBackupBtn">Download JSON Backup</button></div></section>
+        <section class="admin-panel" id="panel-settings"><div class="card"><h2>Settings</h2><p>ST GAMES • Satish Kommana • satishkommana630@gmail.com</p></div></section>
+      </div>
+    </div>
+
+  </main>
+  
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/admin/logs.js" defer></script>
+  <script src="js/admin/auth.js" defer></script>
+  <script src="js/admin/dashboard.js" defer></script>
+  <script src="js/admin/site-editor.js" defer></script>
+  <script src="js/admin/templates.js" defer></script>
+  <script src="js/admin/ads.js" defer></script>
+  <script src="js/admin/seo.js" defer></script>
+  <script src="js/admin/users.js" defer></script>
+  <script src="js/admin/creators.js" defer></script>
+  <script src="js/admin/analytics.js" defer></script>
+  <script src="js/admin/content.js" defer></script>
+  <script src="js/admin/notifications.js" defer></script>
+  <script src="js/admin/security.js" defer></script>
+  <script src="js/admin/backup.js" defer></script>
+  <script src="js/admin/settings.js" defer></script>
+  <script src="js/admin/core.js" defer></script>
+</body>
+</html>

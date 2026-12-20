@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#050a18"/><stop offset="55%" stop-color="#0c1733"/><stop offset="100%" stop-color="#160f33"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00e5ff"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#gbg)"/>
+  <circle cx="960" cy="180" r="240" fill="#00e5ff" opacity="0.08"/>
+  <circle cx="220" cy="520" r="260" fill="#7c3aed" opacity="0.1"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="rgba(255,255,255,0.03)" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="120" y="175" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700" fill="#00e5ff" letter-spacing="4">ST GAMES PRESENTS</text>
+  <text x="120" y="265" font-family="Inter,system-ui,sans-serif" font-size="68" font-weight="900" fill="#f8fafc">ST TEMPLATE WORLD</text>
+  <text x="120" y="340" font-family="Inter,system-ui,sans-serif" font-size="32" font-weight="600" fill="#cbd5e1">Your Ideas. Your Website. Your World.</text>
+  <text x="120" y="425" font-family="Inter,system-ui,sans-serif" font-size="22" fill="#94a3b8">Skill  |  Strategy  |  Victory   •   stgames.online</text>
+  <rect x="120" y="465" width="280" height="8" rx="4" fill="url(#accent)"/>
+</svg>

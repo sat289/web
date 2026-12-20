@@ -1,0 +1,1 @@
+.owner-card { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; } .owner-avatar { width: 84px; height: 84px; border-radius: 20px; border: 2px solid var(--st-cyan); padding: 6px; background: #050a18; } @media (max-width: 600px) { .owner-card { grid-template-columns: 1fr; } }

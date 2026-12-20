@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Browse verified, responsive website templates across 12 categories on ST Template World.">
+  <title>Template Marketplace | ST Template World</title>
+  <link rel="canonical" href="https://sat289.github.io/web/templates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="Template Marketplace | ST Template World">
+  <meta property="og:description" content="Browse verified, responsive website templates across 12 categories on ST Template World.">
+  <meta property="og:url" content="https://sat289.github.io/web/templates.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/templates.css">
+</head>
+<body>
+  <div data-st-header></div>
+  <main id="mainContent">
+
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Templates</span></nav>
+        <div class="section-head">
+          <div>
+            <span class="kicker">Marketplace</span>
+            <h1>Website Templates</h1>
+            <p class="muted">Clean, responsive templates reviewed for quality and verified licences.</p>
+          </div>
+          <a class="btn btn-primary" href="creator.html"><i class="fa-solid fa-pen-nib"></i> Submit Template</a>
+        </div>
+
+        <div class="cat-pills-bar" id="mpCategoryPills" aria-label="Filter templates by category"></div>
+
+        <div class="filter-bar">
+          <input type="search" class="input" id="mpSearch" placeholder="Search templates by name, category, or licence…">
+          <select class="select" id="mpCategory" aria-label="Select category"><option value="All">All Categories</option></select>
+          <select class="select" id="mpSort" aria-label="Sort templates"><option value="newest">Newest First</option><option value="featured">Featured First</option></select>
+        </div>
+
+        <div class="tpl-results-meta">
+          <span id="mpResultCount">Loading templates…</span>
+          <a href="saved.html" style="color:var(--st-cyan);font-weight:600"><i class="fa-solid fa-bookmark"></i> View Saved Templates</a>
+        </div>
+
+        <div class="grid grid-3" id="marketplaceGrid"></div>
+      </div>
+    </section>
+
+  </main>
+  <div data-st-footer></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/pages/templates.js" defer></script>
+</body>
+</html>

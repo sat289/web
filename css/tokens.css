@@ -1,0 +1,21 @@
+:root {
+  --st-navy-950: #050a18; --st-navy-900: #081024; --st-navy-800: #0e1a36; --st-navy-700: #16264a;
+  --st-cyan: #00e5ff; --st-blue: #2563eb; --st-violet: #7c3aed; --st-gold: #f59e0b; --st-emerald: #10b981; --st-rose: #f43f5e;
+  --bg-page: #050a18; --bg-surface: rgba(14, 26, 54, 0.78); --bg-surface-solid: #0c162e; --bg-elevated: rgba(22, 38, 74, 0.85); --bg-glass: rgba(8, 16, 36, 0.76);
+  --border-subtle: rgba(148, 163, 184, 0.16); --border-strong: rgba(0, 229, 255, 0.34);
+  --text-primary: #f8fafc; --text-secondary: #cbd5e1; --text-muted: #94a3b8;
+  --grad-brand: linear-gradient(135deg, #00e5ff 0%, #2563eb 52%, #7c3aed 100%);
+  --grad-soft: radial-gradient(circle at 20% 0%, rgba(0,229,255,0.14), transparent 46%), radial-gradient(circle at 85% 15%, rgba(124,58,237,0.16), transparent 48%);
+  --shadow-sm: 0 4px 16px rgba(0,0,0,0.25); --shadow-md: 0 12px 36px rgba(0,0,0,0.38); --shadow-glow: 0 0 28px rgba(0,229,255,0.22);
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --container-max: 1220px; --header-height: 72px; --transition-fast: 160ms ease; --transition-base: 260ms ease;
+}
+[data-theme="light"] {
+  --bg-page: #f4f7fc; --bg-surface: rgba(255,255,255,0.92); --bg-surface-solid: #ffffff; --bg-elevated: #eef3fb; --bg-glass: rgba(255,255,255,0.86);
+  --border-subtle: rgba(15,23,42,0.1); --border-strong: rgba(37,99,235,0.35);
+  --text-primary: #0b132b; --text-secondary: #334155; --text-muted: #64748b;
+  --shadow-sm: 0 4px 14px rgba(15,23,42,0.06); --shadow-md: 0 12px 30px rgba(15,23,42,0.1);
+}

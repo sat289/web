@@ -1,0 +1,11 @@
+
+/* Admin Studio visual polish and explicit credential handling warning. */
+body.dark-theme{background:radial-gradient(ellipse at 10% 0%,rgba(48,173,163,.13),transparent 34rem),radial-gradient(ellipse at 90% 8%,rgba(119,139,255,.09),transparent 30rem),#070d18!important}
+.feature-hub{border-color:rgba(190,213,240,.15)!important;box-shadow:0 14px 45px rgba(0,0,0,.22)!important}
+.sub-panel,.kpi-card,.panel{border-radius:17px!important;border-color:rgba(190,213,240,.15)!important}
+.neon-input{border-radius:11px!important}
+.neon-action{border-radius:11px!important}
+.admin-security-note{margin:9px 0 0;padding:11px 13px;border:1px solid rgba(251,191,36,.32);border-radius:11px;background:rgba(120,75,10,.16);color:#fcd98b;font-size:11px;line-height:1.6}
+.admin-security-note i{margin-right:6px}
+:focus-visible{outline:2px solid #66e5d3!important;outline-offset:3px}
+@media(max-width:640px){.admin-security-note{font-size:10px}.feature-hub{border-radius:15px!important}}

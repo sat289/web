@@ -1,0 +1,1 @@
+.faq-item { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); margin-bottom: 12px; } .faq-item summary { padding: 16px 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; } .faq-item p { padding: 0 20px 16px; margin: 0; }

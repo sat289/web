@@ -1,0 +1,36 @@
+{
+  "adsEnabled": false,
+  "publisherId": "",
+  "placements": {
+    "header": {
+      "enabled": false,
+      "slotId": ""
+    },
+    "inContent": {
+      "enabled": false,
+      "slotId": ""
+    },
+    "footer": {
+      "enabled": false,
+      "slotId": ""
+    },
+    "mobile": {
+      "enabled": false,
+      "slotId": ""
+    },
+    "desktop": {
+      "enabled": false,
+      "slotId": ""
+    }
+  },
+  "disallowedPages": [
+    "admin.html",
+    "admin-login.html",
+    "legacy-admin.html",
+    "login.html",
+    "register.html",
+    "404.html"
+  ],
+  "requireAdvertisingConsent": true,
+  "updatedAt": "2026-12-20T09:20:00Z"
+}

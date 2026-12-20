@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.uid == '2p74gd1euqhSVtpKfrRbmzpHbuK2' ||
+        request.auth.token.admin == true ||
+        (
+          exists(/databases/$(database)/documents/sttw_admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/sttw_admins/$(request.auth.uid)).data.active == true &&
+          get(/databases/$(database)/documents/sttw_admins/$(request.auth.uid)).data.role in ['owner', 'admin']
+        )
+      );
+    }
+
+    match /sttw_users/{userId} {
+      allow read, create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /sttw_admins/{adminId} {
+      allow read: if signedIn() && request.auth.uid == adminId;
+      allow write: if false;
+    }
+
+    match /sttw_submissions/{docId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

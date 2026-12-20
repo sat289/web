@@ -1,0 +1,1 @@
+window.STAdminAnalytics={init(){const e=document.getElementById('adminAnalyticsStatus');if(e)e.textContent='Real-time visitor analytics: Not configured. Connect GA4 (gated behind Analytics Consent) when ready.'}};

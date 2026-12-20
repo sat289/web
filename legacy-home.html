@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061820" />
+  <title>ST Template World — Website Templates &amp; ST AI</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Silent Account SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js" defer></script>
+</head>
+<body class="dark-theme min-h-screen flex flex-col justify-between" data-accent="cyan">
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[100001] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <main class="max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-4 pb-16">
+    <!-- TOP HEADER BAR -->
+    <header class="feature-hub rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 sticky top-3 z-40">
+      <a href="#top" class="flex items-center gap-3 min-w-0 no-underline">
+        <div class="w-11 h-11 rounded-xl bg-[#051822] border border-[#32ffdc]/40 flex items-center justify-center p-1 shrink-0">
+          <img src="./images/logo-emblem.png" alt="ST Logo" class="w-full h-full object-contain" />
+        </div>
+        <div class="min-w-0">
+          <div class="brand-font text-base sm:text-xl font-bold uppercase theme-heading truncate">ST Template World</div>
+          <div class="text-[11px] theme-subtext font-medium truncate">Modern Website Templates &amp; ST AI</div>
+        </div>
+      </a>
+
+      <!-- Search Box in Top Bar -->
+      <div class="flex-1 min-w-[200px] max-w-md order-3 sm:order-2 w-full sm:w-auto">
+        <div class="relative flex items-center">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-xs theme-subtext"></i>
+          <input id="topSearchInput" type="search" class="neon-input !pl-9 !py-2" placeholder="Search templates, categories, or features..." />
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <button type="button" id="btnOpenAiHeader" class="chip-btn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> ST AI
+        </button>
+        <button type="button" id="btnOpenAuth" class="neon-action !py-2 !px-3.5">
+          <i class="fa-solid fa-user"></i> <span id="authBtnLabel">Sign In</span>
+        </button>
+        <button type="button" id="btnThemeToggle" class="w-9 h-9 rounded-xl border border-teal-500/40 flex items-center justify-center text-base bg-teal-500/10" title="Switch Dark / Light Theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- LIVE ANNOUNCEMENT BANNER -->
+    <div id="noticeBanner" class="feature-hub rounded-2xl px-4 py-2.5 mb-5 flex items-center gap-2.5 text-xs font-bold theme-text">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="noticeText" class="truncate">📢 Welcome to ST Template World — New templates and ST AI voice features are live!</span>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="feature-hub rounded-3xl p-6 sm:p-8 mb-6">
+      <div class="grid lg:grid-cols-[1.3fr_0.7fr] gap-6 items-center">
+        <div>
+          <span id="heroBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-extrabold bg-teal-500/15 theme-label border border-teal-500/30 mb-3">
+            <i class="fa-solid fa-sparkles"></i> ST TEMPLATE WORLD • AI-POWERED PLATFORM
+          </span>
+          <h1 id="heroTitle" class="brand-font text-3xl sm:text-5xl font-bold theme-heading leading-tight mb-3">
+            Build &amp; Launch Stunning Websites Faster
+          </h1>
+          <p id="heroSubtitle" class="text-sm sm:text-base theme-subtext leading-relaxed mb-5 max-w-2xl">
+            Explore curated website templates across 25 categories, preview live demos instantly, and ask ST AI by voice or text to find your perfect design.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="#templatesSection" class="neon-action !py-2.5 !px-5">
+              <i class="fa-solid fa-layer-group"></i> Explore Templates
+            </a>
+            <button type="button" id="btnHeroAskAi" class="chip-btn !py-2.5 !px-4">
+              <i class="fa-solid fa-microphone"></i> Ask ST AI by Voice
+            </button>
+          </div>
+        </div>
+
+        <!-- Logo & Quick Platform Stats Card -->
+        <div class="sub-panel rounded-2xl p-5 text-center flex flex-col items-center justify-center">
+          <div class="w-28 h-28 rounded-2xl bg-[#051822] border border-[#32ffdc]/40 p-3 mb-3 flex items-center justify-center shadow-lg">
+            <img src="./images/logo-emblem.png" alt="ST Official Logo" class="w-full h-full object-contain" />
+          </div>
+          <div class="brand-font text-base font-bold theme-heading mb-1">ST AI Ready</div>
+          <p class="text-xs theme-subtext mb-3">Voice &amp; chat guidance built directly into the marketplace.</p>
+          <div class="grid grid-cols-2 gap-2 w-full">
+            <div class="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/25">
+              <div id="heroTplCount" class="text-lg font-black theme-heading code-font">0</div>
+              <div class="text-[10px] font-extrabold theme-subtext uppercase">Live Templates</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25">
+              <div class="text-lg font-black theme-heading code-font">25</div>
+              <div class="text-[10px] font-extrabold theme-subtext uppercase">Categories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTER BAR + TEMPLATES CATALOG -->
+    <section id="templatesSection" class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="brand-font text-xl sm:text-2xl font-bold theme-heading">Website Templates</h2>
+          <p id="catalogSubtitle" class="text-xs theme-subtext mt-0.5">Browse and preview ready-to-use website templates</p>
+        </div>
+        <span id="catalogCountPill" class="chip-btn !cursor-default">0 Templates</span>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto pb-2 mb-4"></div>
+
+      <!-- Posted Templates Grid (Templates appear FIRST here) -->
+      <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5"></div>
+
+      <!-- Glowing Coming Soon Card (Appears FIRST when 0 templates, auto-shifts to BACK as "More Templates Coming Soon" once templates are posted) -->
+      <div id="comingSoonCard" class="feature-hub coming-soon-glow rounded-3xl p-6 sm:p-8 text-center">
+        <span id="csBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-teal-500/15 theme-label border border-teal-500/40 mb-3">
+          <i class="fa-solid fa-sparkles"></i> LAUNCHING SOON
+        </span>
+        <h3 id="csTitle" class="brand-font text-2xl sm:text-3xl font-bold theme-heading mb-2">Coming Soon</h3>
+        <p id="csSubtitle" class="text-sm font-bold theme-label mb-2">New Website Templates Are Launching Soon</p>
+        <p id="csDescription" class="text-xs sm:text-sm theme-subtext max-w-xl mx-auto mb-5 leading-relaxed">
+          Our first collection of modern, ready-to-launch website templates is being prepared and will be published here very soon.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" id="btnCsAskAi" class="neon-action">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Plan Your Website with ST AI
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-6xl w-full mx-auto px-3.5 sm:px-6 pb-8">
+    <div class="feature-hub rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs theme-subtext">
+      <div class="flex items-center gap-2.5">
+        <img src="./images/logo-emblem.png" alt="ST" class="w-6 h-6 object-contain" />
+        <span class="font-bold theme-text">ST Template World</span>
+      </div>
+      <span>Modern Website Templates &amp; ST AI Studio</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING ST AI VOICE & CHAT BUTTON -->
+  <button type="button" id="stAiFab" class="st-ai-fab" aria-label="Open ST AI Assistant">
+    <i class="fa-solid fa-microphone-lines"></i>
+    <span>ST AI Assistant</span>
+  </button>
+
+  <!-- ST AI ASSISTANT DRAWER / MODAL -->
+  <div id="stAiDrawer" class="fixed bottom-20 right-4 z-[9995] hidden w-[calc(100vw-2rem)] max-w-sm">
+    <div class="feature-hub rounded-3xl overflow-hidden border border-[#32ffdc]/50 shadow-2xl flex flex-col max-h-[72vh]">
+      <div class="px-4 py-3 bg-[#051822] border-b border-[#32ffdc]/25 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./images/logo-emblem.png" alt="ST AI" class="w-7 h-7 object-contain" />
+          <div>
+            <div class="brand-font text-sm font-bold text-[#32ffdc]">ST AI Assistant</div>
+            <div id="aiVoiceStatus" class="text-[10px] text-slate-300">Voice &amp; Chat Ready</div>
+          </div>
+        </div>
+        <button type="button" id="btnCloseAiDrawer" class="chip-btn !py-1 !px-2.5">✕</button>
+      </div>
+
+      <div id="aiChatMessages" class="p-3.5 flex flex-col gap-2.5 overflow-y-auto min-h-[200px] max-h-[320px]"></div>
+
+      <div class="px-3 pb-2 flex flex-wrap gap-1.5">
+        <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-ai-prompt="Show all templates">Show templates</button>
+        <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-ai-prompt="Switch to light mode">Light/Dark mode</button>
+        <button type="button" class="chip-btn !py-1 !px-2.5 !text-[10px]" data-ai-prompt="Recommend a business website">Business idea</button>
+      </div>
+
+      <form id="aiChatForm" class="p-3 border-t border-teal-500/20 flex items-center gap-2">
+        <button type="button" id="btnAiMic" class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/40 theme-label flex items-center justify-center shrink-0" title="Speak to ST AI">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <input id="aiChatInput" type="text" class="neon-input !py-2" placeholder="Ask ST AI or tap mic..." autocomplete="off" />
+        <button type="submit" class="neon-action !py-2 !px-3.5 shrink-0" aria-label="Send">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEMPLATE PREVIEW MODAL -->
+  <div id="previewModal" class="fixed inset-0 z-[100000] hidden bg-slate-950/85 flex items-center justify-center p-4">
+    <div class="feature-hub max-w-2xl w-full rounded-3xl p-5 border border-[#32ffdc]/40 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 id="previewTitle" class="brand-font text-lg font-bold theme-heading">Template Preview</h3>
+        <button type="button" id="btnClosePreview" class="chip-btn">✕ Close</button>
+      </div>
+      <div id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- ST ACCOUNT MODAL -->
+  <div id="authModal" class="fixed inset-0 z-[100000] hidden bg-slate-950/85 flex items-center justify-center p-4">
+    <div class="feature-hub max-w-sm w-full rounded-3xl p-6 border border-[#32ffdc]/40 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="brand-font text-lg font-bold theme-heading">ST Account</h3>
+        <button type="button" id="btnCloseAuth" class="chip-btn !py-1 !px-2.5">✕</button>
+      </div>
+      <div id="authSignedInBox" class="hidden space-y-3">
+        <div class="sub-panel rounded-xl p-3 text-xs flex justify-between">
+          <span class="theme-subtext">Signed in as</span>
+          <strong id="authEmailDisplay" class="theme-text">—</strong>
+        </div>
+        <button type="button" id="btnLogout" class="neon-action w-full">Log Out</button>
+      </div>
+      <form id="authForm" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="tabLogin" class="chip-btn active-tab">Log In</button>
+          <button type="button" id="tabSignup" class="chip-btn">Create Account</button>
+        </div>
+        <input id="authEmail" type="email" required class="neon-input" placeholder="Email address" />
+        <input id="authPass" type="password" required minlength="6" class="neon-input" placeholder="Password (6+ chars)" />
+        <button type="submit" id="btnAuthSubmit" class="neon-action w-full">Sign In</button>
+        <button type="button" id="btnGoogleAuth" class="chip-btn w-full !py-2.5">Continue with Google</button>
+        <p id="authMsg" class="text-xs text-center theme-label font-bold"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/cloud.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

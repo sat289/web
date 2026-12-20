@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-20T09:20:00Z",
+  "comingSoon": {
+    "emptyTitle": "Templates Launching Soon",
+    "emptySubtitle": "Verified Website Templates Are Being Prepared",
+    "emptyDescription": "Only published, reviewed templates with verified licence details appear here. Check back soon or submit your own template through ST Creator Studio.",
+    "moreTitle": "More Templates In Progress",
+    "moreSubtitle": "New releases are added after review",
+    "moreDescription": "We publish new website templates once they pass quality, responsive, and licence checks."
+  },
+  "templates": []
+}

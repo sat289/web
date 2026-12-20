@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Cookie and browser storage policy for ST Template World with consent preference controls.">
+  <title>Cookie Policy | ST Template World</title>
+  <link rel="canonical" href="https://sat289.github.io/web/cookie-policy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="Cookie Policy | ST Template World">
+  <meta property="og:description" content="Cookie and browser storage policy for ST Template World with consent preference controls.">
+  <meta property="og:url" content="https://sat289.github.io/web/cookie-policy.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/legal.css">
+</head>
+<body>
+  <div data-st-header></div>
+  <main id="mainContent">
+    <section class="section">
+      <div class="container legal-article">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cookie Policy</span></nav>
+        <span class="kicker">Privacy Controls</span>
+        <h1>Cookie &amp; Browser Storage Policy</h1>
+        <div class="legal-meta"><span class="badge">Last Updated: December 20, 2026</span></div>
+
+        <p>ST Template World uses lightweight browser storage (<code>localStorage</code>, <code>sessionStorage</code>, and IndexedDB via Firebase Auth) to keep the site fast, remember your visual settings, and maintain your sign-in session across pages.</p>
+
+        <div class="grid grid-2" style="margin:20px 0">
+          <article class="card">
+            <span class="badge badge-ok">Always Active</span>
+            <h3 style="margin-top:10px">Essential Storage</h3>
+            <p>Required for core navigation, Firebase/Google login persistence across pages, dark/light theme preference, Low-RAM mode, and saving your cookie consent decision.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Optional (Opt-In)</span>
+            <h3 style="margin-top:10px">Analytics &amp; Performance</h3>
+            <p>Helps us understand which template categories are most helpful so we can prioritize new releases. Stays disabled unless you opt in.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Optional (Opt-In)</span>
+            <h3 style="margin-top:10px">Advertising</h3>
+            <p>Controls ad personalization slots if and when advertising is enabled on the site. Remains off by default until you consent.</p>
+          </article>
+          <article class="card">
+            <span class="badge">User Controlled</span>
+            <h3 style="margin-top:10px">Saved Templates &amp; Cache</h3>
+            <p>Stores your bookmarked template IDs locally so your favourites load immediately even on slow mobile connections.</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0">Manage or Clear Your Preferences</h2>
+          <p>You can update your consent settings anytime using the button below, or clear site storage directly through your Chrome/Android browser settings.</p>
+          <button type="button" class="btn btn-primary" id="openConsentFromPolicy"><i class="fa-solid fa-sliders"></i> Manage Cookie Preferences</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-st-footer></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/pages/legal.js" defer></script>
+</body>
+</html>

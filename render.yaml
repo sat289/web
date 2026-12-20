@@ -1,0 +1,30 @@
+# Render Free Tier Blueprint (₹0/month — deployable from Android Chrome)
+services:
+  - type: web
+    name: st-template-world-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: ALLOWED_ORIGINS
+        value: https://sat289.github.io
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_OWNER
+        value: sat289
+      - key: GITHUB_REPO
+        value: web
+      - key: GITHUB_BRANCH
+        value: main
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false

@@ -1,0 +1,40 @@
+{
+  "brand": {
+    "parentBrand": "ST GAMES",
+    "platformName": "ST Template World",
+    "adminName": "ST Control Center",
+    "creatorName": "ST Creator Studio",
+    "tagline": "Skill | Strategy | Victory",
+    "founder": "Satish Kommana",
+    "location": "Atchampeta, near Kakinada, Andhra Pradesh, India",
+    "parentWebsite": "https://stgames.online/",
+    "email": "satishkommana630@gmail.com",
+    "instagram": "@_satish_official_16",
+    "logo": "images/logo-emblem.png"
+  },
+  "theme": {
+    "defaultMode": "dark",
+    "accentPrimary": "#00e5ff",
+    "accentSecondary": "#2563eb",
+    "accentViolet": "#7c3aed",
+    "animationIntensity": "balanced",
+    "particlesEnabled": true,
+    "lowPerformanceMode": false
+  },
+  "sound": {
+    "enabledByDefault": false,
+    "volume": 0.25,
+    "buttonProfile": "soft-cyan"
+  },
+  "noticeBanner": {
+    "enabled": true,
+    "text": "ST Template World — Browse responsive website templates or publish your own in ST Creator Studio.",
+    "linkText": "Browse Templates",
+    "linkUrl": "templates.html"
+  },
+  "seo": {
+    "siteUrl": "https://sat289.github.io/web",
+    "defaultTitle": "ST Template World — Your Ideas. Your Website. Your World.",
+    "defaultDescription": "Discover clean, responsive, ready-to-launch website templates across 12 categories on ST Template World by ST GAMES."
+  }
+}

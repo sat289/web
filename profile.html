@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Update your ST Template World profile.">
+  <title>Profile | ST Template World</title>
+  <link rel="canonical" href="https://sat289.github.io/web/profile.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="Profile | ST Template World">
+  <meta property="og:description" content="Update your ST Template World profile.">
+  <meta property="og:url" content="https://sat289.github.io/web/profile.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/dashboard.css">
+</head>
+<body>
+  <div data-st-header></div>
+  <main id="mainContent">
+    <section class="section">
+      <div class="container" style="max-width:640px">
+        <h1>Your Profile</h1>
+        <div class="card" id="profHeaderCard" style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+          <div id="profAvatarSlot"></div>
+          <div style="min-width:0">
+            <strong id="profHeaderName">Sign in to manage your profile</strong>
+            <div class="muted" style="font-size:0.84rem" id="profHeaderEmail"></div>
+            <div id="profProviderBadge" style="margin-top:4px"></div>
+          </div>
+        </div>
+        <form class="card" id="profileForm">
+          <div class="grid grid-2">
+            <div class="field"><label for="profName">Display Name</label><input class="input" id="profName" placeholder="Your full name"></div>
+            <div class="field"><label for="profUsername">Username</label><input class="input" id="profUsername" placeholder="username"></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field"><label for="profPhone">Phone / WhatsApp</label><input type="tel" class="input" id="profPhone" placeholder="+91 ..."></div>
+            <div class="field">
+              <label for="profRole">Role</label>
+              <select class="select" id="profRole">
+                <option value="Creator">Creator</option>
+                <option value="Developer">Web Developer</option>
+                <option value="Designer">UI / UX Designer</option>
+                <option value="Student">Student</option>
+                <option value="Business">Business Owner</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="profBio">Bio</label><textarea class="textarea" id="profBio" placeholder="Tell others what you build..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div data-st-footer></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/pages/profile.js" defer></script>
+</body>
+</html>

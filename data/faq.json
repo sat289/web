@@ -1,0 +1,54 @@
+{
+  "faqs": [
+    {
+      "category": "Platform",
+      "question": "What is ST Template World?",
+      "answer": "ST Template World is an independent website template marketplace built under ST GAMES by Satish Kommana. Visitors can browse templates by category, inspect licence details, save favourites, and submit original templates through ST Creator Studio."
+    },
+    {
+      "category": "Templates",
+      "question": "Are all templates mobile-friendly and responsive?",
+      "answer": "Yes. Every template reviewed for publication is checked for clean HTML/CSS/JS structure, fast loading on Android mobile browsers, and responsive layouts across phone, tablet, and desktop screens."
+    },
+    {
+      "category": "Templates",
+      "question": "Why are some template categories currently showing Launching Soon?",
+      "answer": "We only list templates that have been reviewed, tested, and verified for licence accuracy. We never fill categories with fake listings, broken previews, or unverified downloads."
+    },
+    {
+      "category": "Accounts",
+      "question": "How do I sign in or create an account?",
+      "answer": "You can sign in quickly with one tap using your Google account on the Login page, or create a free account on the Create Account page with your name, username, email, and role. Your Google profile photo and status stay visible across all pages while signed in."
+    },
+    {
+      "category": "Accounts",
+      "question": "How do saved templates work?",
+      "answer": "Click Save on any template card to bookmark it to your Saved Templates list. When signed in with your account, your bookmarks sync with your cloud profile so you can access them anytime."
+    },
+    {
+      "category": "Creators",
+      "question": "How can I submit my own website template?",
+      "answer": "Sign in to your account, open ST Creator Studio, and fill in your template title, category, licence type, live preview URL, and description. Once submitted, you can track its review status in your Creator Dashboard."
+    },
+    {
+      "category": "Licences",
+      "question": "Can I use templates for personal, school, or business projects?",
+      "answer": "Each published template clearly displays its licence type (such as MIT, Creative Commons, or Free Personal/Commercial Use) on its Template Details page. Always follow the specific licence shown for that template."
+    },
+    {
+      "category": "Pricing",
+      "question": "Do I need to pay or enter card details to use ST Template World?",
+      "answer": "No. Browsing templates, creating an account, saving favourites, and submitting templates through ST Creator Studio are completely free (₹0). No payment gateway or card collection is active on this website."
+    },
+    {
+      "category": "Privacy",
+      "question": "How can I delete my account data or manage cookies?",
+      "answer": "You can change your cookie and storage preferences anytime from the Cookie Preferences link in the footer or on the Cookie Policy page. To request permanent deletion of your cloud account data, email satishkommana630@gmail.com."
+    },
+    {
+      "category": "Support",
+      "question": "How do I report a broken link, bug, or copyright issue?",
+      "answer": "Use the Contact & Support page or email satishkommana630@gmail.com with the exact page URL and details. Copyright takedown notices are reviewed promptly under our Copyright Policy."
+    }
+  ]
+}

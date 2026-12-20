@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Submit original website templates for review.">
+  <title>ST Creator Studio | ST Template World</title>
+  <link rel="canonical" href="https://sat289.github.io/web/creator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="ST Creator Studio | ST Template World">
+  <meta property="og:description" content="Submit original website templates for review.">
+  <meta property="og:url" content="https://sat289.github.io/web/creator.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/creator.css">
+</head>
+<body>
+  <div data-st-header></div>
+  <main id="mainContent">
+<section class="section"><div class="container"><div class="creator-banner"><span class="kicker">ST Creator Studio</span><h1>Publish Your Templates</h1><a class="btn" href="creator-dashboard.html">My Submissions</a></div><form class="card" id="creatorSubmitForm" style="max-width:740px"><div class="grid grid-2"><div class="field"><label for="cTitle">Title</label><input class="input" id="cTitle" required></div><div class="field"><label for="cCategory">Category</label><select class="select" id="cCategory"><option>Business</option><option>Portfolio</option><option>Education</option><option>Gaming</option><option>Entertainment</option><option>E-commerce</option><option>Personal</option><option>Landing Pages</option><option>Blogs</option><option>Tools</option><option>AI Websites</option><option>3D Websites</option></select></div></div><div class="grid grid-2"><div class="field"><label for="cCreator">Creator Name</label><input class="input" id="cCreator" required></div><div class="field"><label for="cLicence">Verified Licence</label><input class="input" id="cLicence" required></div></div><div class="field"><label for="cPreview">Preview URL</label><input type="url" class="input" id="cPreview"></div><div class="field"><label for="cFile">Optional ZIP (max 10MB)</label><input type="file" class="input" id="cFile" accept=".zip"></div><div class="field"><label for="cDesc">Description</label><textarea class="textarea" id="cDesc" required></textarea></div><div class="field"><label><input type="checkbox" id="cOwnership" required> I confirm ownership and accurate licence info.</label></div><button type="submit" class="btn btn-primary">Submit for Review</button></form></div></section>
+  </main>
+  <div data-st-footer></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/pages/creator.js" defer></script>
+</body>
+</html>

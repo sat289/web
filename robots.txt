@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-login.html
+Disallow: /legacy-admin.html
+Disallow: /backup/
+Disallow: /backend/
+
+Sitemap: https://sat289.github.io/web/sitemap.xml

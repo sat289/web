@@ -1,0 +1,93 @@
+{
+  "header": [
+    {
+      "label": "Templates",
+      "url": "templates.html"
+    },
+    {
+      "label": "Creators",
+      "url": "creator.html"
+    },
+    {
+      "label": "Pricing",
+      "url": "pricing.html"
+    },
+    {
+      "label": "About",
+      "url": "about.html"
+    },
+    {
+      "label": "FAQ",
+      "url": "faq.html"
+    },
+    {
+      "label": "Contact",
+      "url": "contact.html"
+    }
+  ],
+  "footer": {
+    "platform": [
+      {
+        "label": "Templates Marketplace",
+        "url": "templates.html"
+      },
+      {
+        "label": "ST Creator Studio",
+        "url": "creator.html"
+      },
+      {
+        "label": "Saved Templates",
+        "url": "saved.html"
+      },
+      {
+        "label": "Pricing & Access",
+        "url": "pricing.html"
+      }
+    ],
+    "company": [
+      {
+        "label": "About ST Template World",
+        "url": "about.html"
+      },
+      {
+        "label": "Trust & Safety",
+        "url": "trust.html"
+      },
+      {
+        "label": "FAQ",
+        "url": "faq.html"
+      },
+      {
+        "label": "Contact & Support",
+        "url": "contact.html"
+      },
+      {
+        "label": "ST GAMES Official",
+        "url": "https://stgames.online/",
+        "external": true
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy Policy",
+        "url": "privacy.html"
+      },
+      {
+        "label": "Terms of Service",
+        "url": "terms.html"
+      },
+      {
+        "label": "Cookie Policy",
+        "url": "cookie-policy.html"
+      },
+      {
+        "label": "Copyright Policy",
+        "url": "copyright.html"
+      },
+      {
+        "label": "Community Guidelines",
+        "url": "community-guidelines.html"
+      }
+    ]
+  }
+}

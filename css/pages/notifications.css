@@ -1,0 +1,1 @@
+.notif-item { display: flex; justify-content: space-between; gap: 14px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); margin-bottom: 10px; } .notif-item.unread { border-left: 4px solid var(--st-cyan); }

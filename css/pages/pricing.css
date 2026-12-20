@@ -1,0 +1,1 @@
+.pricing-card { display: flex; flex-direction: column; gap: 14px; } .pricing-card.featured { border-color: var(--st-cyan); } .pricing-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; } .pricing-list li i { color: var(--st-cyan); margin-right: 8px; }

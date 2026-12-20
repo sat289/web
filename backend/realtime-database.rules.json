@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sttw_users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "sttw_public": {
+      ".read": true,
+      ".write": false
+    },
+    "sttw_admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "sttw_submissions": {
+      "$id": {
+        ".read": "auth != null && root.child('sttw_admins').child(auth.uid).child('active').val() === true",
+        ".write": "auth != null && newData.child('uid').val() === auth.uid && !data.exists()"
+      }
+    }
+  }
+}

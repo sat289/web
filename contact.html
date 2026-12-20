@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Contact ST Template World and founder Satish Kommana for template support, creator reviews, or legal inquiries.">
+  <title>Contact & Support | ST Template World</title>
+  <link rel="canonical" href="https://sat289.github.io/web/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="Contact & Support | ST Template World">
+  <meta property="og:description" content="Contact ST Template World and founder Satish Kommana for template support, creator reviews, or legal inquiries.">
+  <meta property="og:url" content="https://sat289.github.io/web/contact.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/contact.css">
+</head>
+<body>
+  <div data-st-header></div>
+  <main id="mainContent">
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <span class="kicker">Support &amp; Inquiries</span>
+        <h1>Contact ST Template World</h1>
+        <p class="muted" style="max-width:66ch">Have a question about a template licence, creator submission, account deletion, bug report, or custom website? Reach out directly below.</p>
+
+        <div class="contact-grid" style="margin-top:22px">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+                <img src="images/logo-emblem.png" alt="ST Logo" width="44" height="44" style="border-radius:12px;background:#050a18;padding:4px;border:1px solid var(--border-strong)">
+                <div><strong style="display:block">ST Template World</strong><small class="muted">By ST GAMES</small></div>
+              </div>
+              <p><strong>Founder:</strong> Satish Kommana</p>
+              <p><strong>Location:</strong> Atchampeta, near Kakinada, Andhra Pradesh, India</p>
+              <p><strong>Email:</strong> <a href="mailto:satishkommana630@gmail.com" style="color:var(--st-cyan)">satishkommana630@gmail.com</a></p>
+              <p><strong>Instagram:</strong> <a href="https://instagram.com/_satish_official_16" target="_blank" rel="noopener noreferrer" style="color:var(--st-cyan)">@_satish_official_16</a></p>
+              <p style="margin-bottom:0"><strong>Official Hub:</strong> <a href="https://stgames.online/" target="_blank" rel="noopener noreferrer" style="color:var(--st-cyan)">stgames.online</a></p>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0">What You Can Contact Us For</h3>
+              <ul style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:0.88rem;color:var(--text-secondary)">
+                <li>Template preview, download, or licence questions</li>
+                <li>Creator Studio review &amp; publishing inquiries</li>
+                <li>Account help &amp; privacy/data deletion requests</li>
+                <li>Copyright / DMCA takedown notices</li>
+                <li>Bug reports &amp; feature suggestions</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="card" id="contactForm">
+            <h2 style="margin-top:0">Send a Message</h2>
+            <div class="field"><label for="contactName">Your Name</label><input class="input" id="contactName" placeholder="Enter your full name" required></div>
+            <div class="field"><label for="contactEmail">Email Address</label><input type="email" class="input" id="contactEmail" placeholder="you@example.com" required></div>
+            <div class="field"><label for="contactSubject">Topic / Subject</label><input class="input" id="contactSubject" placeholder="e.g. Template question, Creator review, Support" required></div>
+            <div class="field"><label for="contactMessage">Message</label><textarea class="textarea" id="contactMessage" placeholder="Share full details (include template name or page URL if applicable)…" required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            <p id="contactStatus" class="form-hint" style="margin-top:10px"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-st-footer></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/pages/contact.js" defer></script>
+</body>
+</html>
