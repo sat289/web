@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050a18">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Create an ST Template World account.">
+  <title>Create Account | ST Template World</title>
+  <link rel="canonical" href="https://sat289.github.io/web/register.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ST Template World">
+  <meta property="og:title" content="Create Account | ST Template World">
+  <meta property="og:description" content="Create an ST Template World account.">
+  <meta property="og:url" content="https://sat289.github.io/web/register.html">
+  <meta property="og:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sat289.github.io/web/images/og-cover.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="shortcut icon" type="image/png" href="images/logo-emblem.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/auth.css">
+</head>
+<body>
+  <div data-st-header></div>
+  <main id="mainContent">
+    <section class="section">
+      <div class="container auth-wrap auth-wrap-wide">
+        <div class="card">
+          <div class="auth-brand-head">
+            <img class="auth-brand-logo" src="images/logo-emblem.png" alt="ST Template World Logo" width="64" height="64">
+            <h1>Create Account</h1>
+            <p>Tell us a few details to personalize your ST Template World profile</p>
+          </div>
+
+          <div class="auth-logged-in-card" id="authLoggedInCard" aria-live="polite"></div>
+
+          <div id="authFormWrap">
+            <form id="registerForm">
+              <div class="auth-row-2">
+                <div class="field">
+                  <label for="authName">Full Name</label>
+                  <input class="input" id="authName" placeholder="e.g. Satish Kommana" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="authUsername">Username</label>
+                  <input class="input" id="authUsername" placeholder="e.g. satish_dev" autocomplete="username" pattern="[A-Za-z0-9_.-]{3,24}" title="3-24 letters, numbers, underscores, dots or hyphens" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="authEmail">Email Address</label>
+                <input type="email" class="input" id="authEmail" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+
+              <div class="auth-row-2">
+                <div class="field">
+                  <label for="authPhone">Phone / WhatsApp <span class="muted" style="font-weight:400">(Optional)</span></label>
+                  <input type="tel" class="input" id="authPhone" placeholder="+91 98765 43210" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="authRole">What describes you?</label>
+                  <select class="select" id="authRole" required>
+                    <option value="Creator">Creator</option>
+                    <option value="Developer">Web Developer</option>
+                    <option value="Designer">UI / UX Designer</option>
+                    <option value="Student">Student</option>
+                    <option value="Business">Business Owner</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="auth-row-2">
+                <div class="field">
+                  <label for="authPassword">Password</label>
+                  <div class="pw-field-wrap">
+                    <input type="password" class="input" id="authPassword" placeholder="Min. 6 characters" autocomplete="new-password" required minlength="6">
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="authPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="authConfirmPassword">Confirm Password</label>
+                  <div class="pw-field-wrap">
+                    <input type="password" class="input" id="authConfirmPassword" placeholder="Re-enter password" autocomplete="new-password" required minlength="6">
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="authConfirmPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="registerSubmitBtn" style="width:100%">Create Account</button>
+            </form>
+
+            <div class="auth-divider">OR</div>
+
+            <button type="button" class="btn btn-google" id="googleAuthBtn">
+              <svg class="st-google-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.07.72-2.45 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.25 14.27a7.2 7.2 0 0 1 0-4.54v-3.1H1.25a12 12 0 0 0 0 10.74l4-3.1z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.25 6.63l4 3.1C6.2 6.87 8.86 4.75 12 4.75z"/></svg>
+              <span>Sign up with Google</span>
+            </button>
+
+            <p id="authMsg" class="form-hint" style="margin-top:12px;text-align:center"></p>
+            <p class="auth-footer-note">Already have an account? <a href="login.html">Sign in</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-st-footer></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/consent.js" defer></script>
+  <script src="js/core/ads.js" defer></script>
+  <script src="js/effects/sfx-engine.js" defer></script>
+  <script src="js/effects/particles.js" defer></script>
+  <script src="js/effects/animations.js" defer></script>
+  <script src="js/effects/transitions.js" defer></script>
+  <script src="js/effects/loading.js" defer></script>
+  <script src="js/effects/vfx-engine.js" defer></script>
+  <script src="js/core/shell.js" defer></script>
+  <script src="js/pages/auth.js" defer></script>
+</body>
+</html>
